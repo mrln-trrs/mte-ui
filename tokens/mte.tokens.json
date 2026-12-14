@@ -185,6 +185,15 @@
       "sobre-acento": {
         "$value": "{color.neutro.0}"
       },
+      "relleno": {
+        "$value": "{color.granate.600}"
+      },
+      "relleno-hover": {
+        "$value": "{color.granate.700}"
+      },
+      "sobre-relleno": {
+        "$value": "{color.neutro.0}"
+      },
       "estado-ok": {
         "$value": "{color.verde.700}"
       },
@@ -242,6 +251,15 @@
       },
       "sobre-acento": {
         "$value": "{color.neutro.975}"
+      },
+      "relleno": {
+        "$value": "{color.granate.500}"
+      },
+      "relleno-hover": {
+        "$value": "{color.granate.600}"
+      },
+      "sobre-relleno": {
+        "$value": "{color.neutro.0}"
       },
       "estado-ok": {
         "$value": "{color.verde.300}"

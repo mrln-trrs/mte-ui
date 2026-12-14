@@ -72,6 +72,9 @@
   --mte-acento-hover: var(--mte-granate-700);
   --mte-acento-suave: var(--mte-granate-100);
   --mte-sobre-acento: var(--mte-neutro-0);
+  --mte-relleno: var(--mte-granate-600);
+  --mte-relleno-hover: var(--mte-granate-700);
+  --mte-sobre-relleno: var(--mte-neutro-0);
   --mte-estado-ok: var(--mte-verde-700);
   --mte-estado-aviso: var(--mte-ambar-700);
   --mte-estado-info: var(--mte-azul-700);
@@ -93,6 +96,9 @@
   --mte-acento-hover: var(--mte-granate-200);
   --mte-acento-suave: var(--mte-granate-900);
   --mte-sobre-acento: var(--mte-neutro-975);
+  --mte-relleno: var(--mte-granate-500);
+  --mte-relleno-hover: var(--mte-granate-600);
+  --mte-sobre-relleno: var(--mte-neutro-0);
   --mte-estado-ok: var(--mte-verde-300);
   --mte-estado-aviso: var(--mte-ambar-300);
   --mte-estado-info: var(--mte-azul-300);
@@ -115,6 +121,9 @@
     --mte-acento-hover: var(--mte-granate-200);
     --mte-acento-suave: var(--mte-granate-900);
     --mte-sobre-acento: var(--mte-neutro-975);
+    --mte-relleno: var(--mte-granate-500);
+    --mte-relleno-hover: var(--mte-granate-600);
+    --mte-sobre-relleno: var(--mte-neutro-0);
     --mte-estado-ok: var(--mte-verde-300);
     --mte-estado-aviso: var(--mte-ambar-300);
     --mte-estado-info: var(--mte-azul-300);

@@ -6,7 +6,7 @@ Diseño y componentes compartidos de **bymte.com**: tokens CSS, bloques React y 
 Lo usan `mte-landing` (Astro) y `mte-admin` (React 19 + Vite), instalado desde GitHub con versión fija:
 
 ```json
-"@mte/ui": "github:mrln-trrs/mte-ui#v0.2.0"
+"@mte/ui": "github:mrln-trrs/mte-ui#v0.2.1"
 ```
 
 ```tsx
