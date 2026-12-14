@@ -62,32 +62,63 @@
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 }
 
-/* ───────── acrílico ─────────
- * Superficie translúcida con desenfoque y un filo de luz arriba. Rendimiento: el desenfoque es caro,
- * así que solo va en piezas fijas y pocas (cabecera, menús, riel, diálogos); nunca en listas ni lectura.
+/* ───────── acrílico y ambiente (estética del portafolio, optimizada) ─────────
+ * .mte-acrilico: panel translúcido + grano estático (PNG de 96 px). SIN backdrop-filter: el fondo son
+ *   degradados suaves, desenfocarlos no cambia nada visible y con orbes en movimiento obligaría a recalcular
+ *   cada panel en cada cuadro. Se puede usar en listas y tarjetas sin costo.
+ * .mte-acrilico-barra: desenfoque real, solo para piezas fijas que tienen contenido pasando debajo
+ *   (cabecera, menú desplegable, riel, diálogos). Pocas por página.
+ * .mte-ambiente: orbes del portafolio; solo transform (compositor), contain: strict, sin filter.
  */
 @layer mte.acrilico {
-  .mte-acrilico {
+  .mte-acrilico, .mte-acrilico-barra {
     position: relative;
     isolation: isolate;
-    background: color-mix(in oklch, var(--mte-superficie) calc(var(--mte-acrilico-opacidad) * 100%), transparent);
-    border: 1px solid color-mix(in oklch, var(--mte-borde) 80%, transparent);
-    -webkit-backdrop-filter: blur(var(--mte-desenfoque-acrilico));
-    backdrop-filter: blur(var(--mte-desenfoque-acrilico));
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklch, white 45%, transparent),
-      0 1px 2px color-mix(in oklch, var(--mte-neutro-975) 6%, transparent),
-      0 12px 32px -12px color-mix(in oklch, var(--mte-neutro-975) 18%, transparent);
+    border: 1px solid color-mix(in oklch, var(--mte-borde) 75%, transparent);
+    background-color: color-mix(in oklch, var(--mte-superficie) calc(var(--mte-acrilico-opacidad) * 100%), transparent);
+    background-image: url("../assets/grano.png");
+    background-size: 96px 96px;
+    box-shadow: 0 4px 16px -10px color-mix(in oklch, var(--mte-neutro-975) 12%, transparent);
   }
-  [data-tema="oscuro"] .mte-acrilico { box-shadow: inset 0 1px 0 color-mix(in oklch, white 8%, transparent), 0 16px 40px -16px black; }
+  .mte-acrilico-barra {
+    border-width: 0 0 1px;
+    background-color: color-mix(in oklch, var(--mte-fondo) 55%, transparent);
+    -webkit-backdrop-filter: blur(var(--mte-desenfoque-acrilico)) saturate(1.4);
+    backdrop-filter: blur(var(--mte-desenfoque-acrilico)) saturate(1.4);
+  }
+  [data-tema="oscuro"] .mte-acrilico, [data-tema="oscuro"] .mte-acrilico-barra { box-shadow: 0 6px 20px -10px black; }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-tema="claro"]) .mte-acrilico { box-shadow: inset 0 1px 0 color-mix(in oklch, white 8%, transparent), 0 16px 40px -16px black; }
+    :root:not([data-tema="claro"]) .mte-acrilico, :root:not([data-tema="claro"]) .mte-acrilico-barra { box-shadow: 0 6px 20px -10px black; }
   }
-  /* Sin soporte o con transparencia reducida: superficie opaca, mismo contraste. */
-  @supports not (backdrop-filter: blur(1px)) { .mte-acrilico { background: var(--mte-superficie); } }
+  @supports not (backdrop-filter: blur(1px)) { .mte-acrilico-barra { background-color: var(--mte-superficie); } }
   @media (prefers-reduced-transparency: reduce) {
-    .mte-acrilico, .mte-boton[data-estilo="secundario"] { background: var(--mte-superficie); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .mte-acrilico, .mte-acrilico-barra { background: var(--mte-superficie); backdrop-filter: none; -webkit-backdrop-filter: none; }
   }
+
+  .mte-ambiente { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; contain: strict; }
+  .mte-orbe {
+    position: absolute; border-radius: 50%; will-change: transform;
+    background: radial-gradient(circle, var(--mte-orbe-color) 0%, color-mix(in oklch, var(--mte-orbe-color) 50%, transparent) 42%, transparent 66%);
+  }
+  .mte-orbe-1 { --mte-orbe-color: color-mix(in oklch, var(--mte-granate-700) 22%, transparent); width: 54vw; height: 54vw; top: -14vw; left: -8vw; animation: mte-deriva-1 28s ease-in-out infinite alternate; }
+  .mte-orbe-2 { --mte-orbe-color: color-mix(in oklch, oklch(55% 0.03 255) 22%, transparent); width: 48vw; height: 48vw; top: 18vh; right: -10vw; animation: mte-deriva-2 32s ease-in-out infinite alternate; }
+  .mte-orbe-3 { --mte-orbe-color: color-mix(in oklch, oklch(68% 0.06 40) 18%, transparent); width: 46vw; height: 46vw; bottom: -14vw; left: 24vw; animation: mte-deriva-3 26s ease-in-out infinite alternate; }
+  .mte-ambiente[data-variante="lectura"] .mte-orbe { opacity: 0.55; }
+  .mte-ambiente[data-variante="panel"] .mte-orbe { opacity: 0.4; animation: none; }
+  [data-tema="oscuro"] .mte-orbe-1 { --mte-orbe-color: color-mix(in oklch, var(--mte-granate-500) 34%, transparent); }
+  [data-tema="oscuro"] .mte-orbe-2 { --mte-orbe-color: color-mix(in oklch, oklch(40% 0.06 255) 34%, transparent); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema="claro"]) .mte-orbe-1 { --mte-orbe-color: color-mix(in oklch, var(--mte-granate-500) 34%, transparent); }
+    :root:not([data-tema="claro"]) .mte-orbe-2 { --mte-orbe-color: color-mix(in oklch, oklch(40% 0.06 255) 34%, transparent); }
+  }
+  @keyframes mte-deriva-1 { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(14vw, 8vh, 0) scale(1.12); } }
+  @keyframes mte-deriva-2 { from { transform: translate3d(0, 0, 0) scale(1.06); } to { transform: translate3d(-12vw, 10vh, 0) scale(0.94); } }
+  @keyframes mte-deriva-3 { from { transform: translate3d(0, 0, 0) scale(0.95); } to { transform: translate3d(10vw, -10vh, 0) scale(1.1); } }
+  @media (prefers-reduced-motion: reduce) { .mte-orbe { animation: none; } }
+  @media print { .mte-ambiente { display: none; } }
+
+  .mte-logo { display: inline-flex; align-items: center; gap: var(--mte-espacio-2); color: var(--mte-texto); text-decoration: none; }
+  .mte-logo svg { color: var(--mte-acento); flex: none; }
 }
 
 /* ───────── bloques SDUI ───────── */
