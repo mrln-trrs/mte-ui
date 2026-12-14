@@ -1,0 +1,25 @@
+{
+  "name": "@mte/ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Diseño y componentes compartidos de bymte.com: tokens, bloques y el renderizador de lo que manda el backend (SDUI).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css"
+  },
+  "files": ["src"],
+  "sideEffects": ["*.css"],
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.0"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  }
+}

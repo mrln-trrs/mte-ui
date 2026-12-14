@@ -1,0 +1,23 @@
+/* Tokens de diseño de bymte.com. Cada app los importa una vez: import "@mte/ui/tokens.css" */
+:root {
+  --mte-fuente: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mte-fondo: oklch(99% 0.003 260);
+  --mte-superficie: oklch(97% 0.006 260);
+  --mte-texto: oklch(22% 0.02 260);
+  --mte-texto-suave: oklch(45% 0.02 260);
+  --mte-acento: oklch(55% 0.19 265);
+  --mte-acento-texto: oklch(99% 0 0);
+  --mte-borde: oklch(90% 0.01 260);
+  --mte-radio: 12px;
+  --mte-espacio: clamp(1rem, 2.5vw, 2rem);
+  --mte-ancho: 72rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mte-fondo: oklch(17% 0.015 260);
+    --mte-superficie: oklch(22% 0.018 260);
+    --mte-texto: oklch(94% 0.01 260);
+    --mte-texto-suave: oklch(72% 0.02 260);
+    --mte-borde: oklch(32% 0.02 260);
+  }
+}
