@@ -15,7 +15,7 @@ function BloqueUnico({ bloque }: { bloque: Bloque }) {
       return <Tarjetas {...bloque} />;
     case "seccion":
       return (
-        <section className="mte-seccion">
+        <section className="mte-seccion mte-contenedor">
           {bloque.titulo && <h2>{bloque.titulo}</h2>}
           {bloque.texto && <p>{bloque.texto}</p>}
           {bloque.bloques && <Renderizador bloques={bloque.bloques} />}
@@ -23,7 +23,7 @@ function BloqueUnico({ bloque }: { bloque: Bloque }) {
       );
     case "llamado":
       return (
-        <aside className="mte-llamado">
+        <aside className="mte-llamado mte-contenedor">
           <p>{bloque.texto}</p>
           <a className="mte-boton" href={bloque.accion.url}>
             {bloque.accion.texto}

@@ -1,23 +1,135 @@
-/* Tokens de diseño de bymte.com. Cada app los importa una vez: import "@mte/ui/tokens.css" */
+/* Generado por scripts/tokens.mjs desde tokens/mte.tokens.json: no editar a mano. */
+/* Nivel 1 · primitivos */
 :root {
-  --mte-fuente: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mte-fondo: oklch(99% 0.003 260);
-  --mte-superficie: oklch(97% 0.006 260);
-  --mte-texto: oklch(22% 0.02 260);
-  --mte-texto-suave: oklch(45% 0.02 260);
-  --mte-acento: oklch(55% 0.19 265);
-  --mte-acento-texto: oklch(99% 0 0);
-  --mte-borde: oklch(90% 0.01 260);
-  --mte-radio: 12px;
-  --mte-espacio: clamp(1rem, 2.5vw, 2rem);
-  --mte-ancho: 72rem;
+  --mte-neutro-0: oklch(100% 0 0);
+  --mte-neutro-25: oklch(98.6% 0.006 20);
+  --mte-neutro-50: oklch(97.2% 0.006 20);
+  --mte-neutro-100: oklch(94.4% 0.006 20);
+  --mte-neutro-200: oklch(89.5% 0.006 20);
+  --mte-neutro-300: oklch(82% 0.006 20);
+  --mte-neutro-400: oklch(70.5% 0.006 20);
+  --mte-neutro-500: oklch(58% 0.006 20);
+  --mte-neutro-600: oklch(50% 0.006 20);
+  --mte-neutro-650: oklch(46% 0.006 20);
+  --mte-neutro-700: oklch(40% 0.006 20);
+  --mte-neutro-800: oklch(31% 0.006 20);
+  --mte-neutro-850: oklch(26% 0.006 20);
+  --mte-neutro-900: oklch(21.5% 0.006 20);
+  --mte-neutro-925: oklch(18.5% 0.006 20);
+  --mte-neutro-950: oklch(15.5% 0.006 20);
+  --mte-neutro-975: oklch(12.5% 0.006 20);
+  --mte-granate-100: oklch(95.5% 0.025 10);
+  --mte-granate-200: oklch(89% 0.06 10);
+  --mte-granate-300: oklch(80% 0.105 10);
+  --mte-granate-400: oklch(68% 0.155 10);
+  --mte-granate-500: oklch(56% 0.185 10);
+  --mte-granate-600: oklch(45% 0.17 10);
+  --mte-granate-700: oklch(38% 0.15 10);
+  --mte-granate-800: oklch(31% 0.12 10);
+  --mte-granate-900: oklch(24% 0.085 10);
+  --mte-verde-300: oklch(82% 0.13 150);
+  --mte-verde-700: oklch(46% 0.12 150);
+  --mte-ambar-300: oklch(85% 0.13 80);
+  --mte-ambar-700: oklch(50% 0.11 70);
+  --mte-azul-300: oklch(80% 0.09 255);
+  --mte-azul-700: oklch(47% 0.14 255);
+  --mte-rojo-300: oklch(78% 0.12 25);
+  --mte-rojo-700: oklch(48% 0.17 27);
+  --mte-fuente-lectura: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --mte-fuente-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mte-fuente-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  --mte-espacio-1: 4px;
+  --mte-espacio-2: 8px;
+  --mte-espacio-3: 12px;
+  --mte-espacio-4: 16px;
+  --mte-espacio-5: 20px;
+  --mte-espacio-6: 24px;
+  --mte-espacio-8: 32px;
+  --mte-espacio-10: 40px;
+  --mte-espacio-12: 48px;
+  --mte-espacio-16: 64px;
+  --mte-espacio-20: 80px;
+  --mte-espacio-24: 96px;
+  --mte-radio-1: 6px;
+  --mte-radio-2: 12px;
+  --mte-radio-3: 18px;
+  --mte-radio-redondo: 999px;
+  --mte-desenfoque-acrilico: 20px;
+  --mte-ancho-hub: 1184px;
+  --mte-ancho-lectura: 68ch;
+}
+/* Nivel 2 · semánticos (claro por defecto; oscuro por preferencia del sistema o data-tema) */
+:root, [data-tema="claro"] {
+  color-scheme: light;
+  --mte-fondo: var(--mte-neutro-50);
+  --mte-superficie: var(--mte-neutro-0);
+  --mte-superficie-hundida: var(--mte-neutro-100);
+  --mte-texto: var(--mte-neutro-900);
+  --mte-texto-suave: var(--mte-neutro-650);
+  --mte-borde: var(--mte-neutro-200);
+  --mte-borde-control: var(--mte-neutro-500);
+  --mte-acento: var(--mte-granate-600);
+  --mte-acento-hover: var(--mte-granate-700);
+  --mte-acento-suave: var(--mte-granate-100);
+  --mte-sobre-acento: var(--mte-neutro-0);
+  --mte-estado-ok: var(--mte-verde-700);
+  --mte-estado-aviso: var(--mte-ambar-700);
+  --mte-estado-info: var(--mte-azul-700);
+  --mte-estado-error: var(--mte-rojo-700);
+  --mte-acrilico-opacidad: 0.72;
+  --mte-ruido-opacidad: 0.035;
+  --mte-resplandor: var(--mte-granate-200);
+}
+[data-tema="oscuro"] {
+  color-scheme: dark;
+  --mte-fondo: var(--mte-neutro-950);
+  --mte-superficie: var(--mte-neutro-925);
+  --mte-superficie-hundida: var(--mte-neutro-975);
+  --mte-texto: var(--mte-neutro-50);
+  --mte-texto-suave: var(--mte-neutro-300);
+  --mte-borde: var(--mte-neutro-850);
+  --mte-borde-control: var(--mte-neutro-500);
+  --mte-acento: var(--mte-granate-300);
+  --mte-acento-hover: var(--mte-granate-200);
+  --mte-acento-suave: var(--mte-granate-900);
+  --mte-sobre-acento: var(--mte-neutro-975);
+  --mte-estado-ok: var(--mte-verde-300);
+  --mte-estado-aviso: var(--mte-ambar-300);
+  --mte-estado-info: var(--mte-azul-300);
+  --mte-estado-error: var(--mte-rojo-300);
+  --mte-acrilico-opacidad: 0.62;
+  --mte-ruido-opacidad: 0.055;
+  --mte-resplandor: var(--mte-granate-800);
 }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --mte-fondo: oklch(17% 0.015 260);
-    --mte-superficie: oklch(22% 0.018 260);
-    --mte-texto: oklch(94% 0.01 260);
-    --mte-texto-suave: oklch(72% 0.02 260);
-    --mte-borde: oklch(32% 0.02 260);
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+    --mte-fondo: var(--mte-neutro-950);
+    --mte-superficie: var(--mte-neutro-925);
+    --mte-superficie-hundida: var(--mte-neutro-975);
+    --mte-texto: var(--mte-neutro-50);
+    --mte-texto-suave: var(--mte-neutro-300);
+    --mte-borde: var(--mte-neutro-850);
+    --mte-borde-control: var(--mte-neutro-500);
+    --mte-acento: var(--mte-granate-300);
+    --mte-acento-hover: var(--mte-granate-200);
+    --mte-acento-suave: var(--mte-granate-900);
+    --mte-sobre-acento: var(--mte-neutro-975);
+    --mte-estado-ok: var(--mte-verde-300);
+    --mte-estado-aviso: var(--mte-ambar-300);
+    --mte-estado-info: var(--mte-azul-300);
+    --mte-estado-error: var(--mte-rojo-300);
+    --mte-acrilico-opacidad: 0.62;
+    --mte-ruido-opacidad: 0.055;
+    --mte-resplandor: var(--mte-granate-800);
   }
+}
+/* Nivel 3 · componentes */
+:root {
+  --mte-boton-alto: 44px;
+  --mte-boton-alto-principal: 48px;
+  --mte-control-alto: 40px;
+  --mte-cabecera-alto: 64px;
+  --mte-tarjeta-radio: var(--mte-radio-2);
+  --mte-tarjeta-relleno: var(--mte-espacio-6);
 }

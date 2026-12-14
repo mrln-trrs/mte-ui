@@ -1,0 +1,164 @@
+/*
+ * Estilos de bymte.com: base, acrílico y bloques SDUI. Cada app importa solo este archivo:
+ *   import "@mte/ui/estilos.css";
+ * Capas: las apps pueden escribir CSS sin capa y siempre gana sobre lo de aquí.
+ */
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/geist-mono";
+@import "./tokens.css";
+
+@layer mte.base, mte.acrilico, mte.bloques;
+
+/* ───────── base ───────── */
+@layer mte.base {
+  :root {
+    --mte-ruido: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+    --mte-transicion: 160ms cubic-bezier(.2, .7, .2, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--mte-fuente-ui);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--mte-texto);
+    background-color: var(--mte-fondo);
+    /* Fondo de luz: dos resplandores granates muy tenues que el acrílico deja ver al desenfocar. */
+    background-image:
+      radial-gradient(60rem 40rem at 85% -10%, color-mix(in oklch, var(--mte-resplandor) 55%, transparent), transparent 70%),
+      radial-gradient(50rem 36rem at -10% 30%, color-mix(in oklch, var(--mte-resplandor) 30%, transparent), transparent 70%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Grano fino sobre toda la página: da textura de papel sin ensuciar el texto. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--mte-ruido);
+    opacity: var(--mte-ruido-opacidad);
+    mix-blend-mode: multiply;
+  }
+  [data-tema="oscuro"] body::before { mix-blend-mode: screen; }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) body::before { mix-blend-mode: screen; } }
+
+  h1, h2, h3 { font-family: var(--mte-fuente-lectura); font-weight: 560; letter-spacing: -0.015em; line-height: 1.12; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { color: var(--mte-acento); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { color: var(--mte-acento-hover); }
+  :focus-visible { outline: 2px solid var(--mte-acento); outline-offset: 2px; border-radius: var(--mte-radio-1); }
+  ::selection { background: color-mix(in oklch, var(--mte-acento) 25%, transparent); }
+  img { max-width: 100%; height: auto; }
+
+  .mte-contenedor { width: min(100% - 2 * var(--mte-espacio-6), var(--mte-ancho-hub)); margin-inline: auto; }
+  .mte-rotulo { font-family: var(--mte-fuente-mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mte-texto-suave); }
+
+  .mte-boton {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--mte-espacio-2);
+    min-height: var(--mte-boton-alto); padding: 0 var(--mte-espacio-5);
+    border: 1px solid transparent; border-radius: var(--mte-radio-2);
+    font: 600 0.95rem/1 var(--mte-fuente-ui); text-decoration: none; cursor: pointer;
+    background: var(--mte-acento); color: var(--mte-sobre-acento);
+    box-shadow: inset 0 1px 0 color-mix(in oklch, white 22%, transparent), 0 1px 2px color-mix(in oklch, var(--mte-granate-900) 25%, transparent);
+    transition: background-color var(--mte-transicion), transform var(--mte-transicion);
+  }
+  .mte-boton:hover { background: var(--mte-acento-hover); color: var(--mte-sobre-acento); }
+  .mte-boton:active { transform: translateY(1px); }
+  .mte-boton[data-estilo="secundario"] {
+    background: color-mix(in oklch, var(--mte-superficie) 70%, transparent);
+    color: var(--mte-texto); border-color: var(--mte-borde); box-shadow: none;
+    backdrop-filter: blur(12px);
+  }
+  .mte-boton[data-estilo="secundario"]:hover { border-color: var(--mte-borde-control); }
+  .mte-boton[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+}
+
+/* ───────── acrílico ─────────
+ * Superficie translúcida con desenfoque, saturación y grano, y un filo de luz arriba.
+ * Solo para cabecera, menús, diálogos y tarjetas del hub: nunca para el cuerpo de lectura.
+ */
+@layer mte.acrilico {
+  .mte-acrilico {
+    position: relative;
+    isolation: isolate;
+    background: color-mix(in oklch, var(--mte-superficie) calc(var(--mte-acrilico-opacidad) * 100%), transparent);
+    border: 1px solid color-mix(in oklch, var(--mte-borde) 80%, transparent);
+    -webkit-backdrop-filter: blur(var(--mte-desenfoque-acrilico)) saturate(1.5);
+    backdrop-filter: blur(var(--mte-desenfoque-acrilico)) saturate(1.5);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklch, white 45%, transparent),
+      0 1px 2px color-mix(in oklch, var(--mte-neutro-975) 6%, transparent),
+      0 12px 32px -12px color-mix(in oklch, var(--mte-neutro-975) 18%, transparent);
+  }
+  .mte-acrilico::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: var(--mte-ruido);
+    opacity: calc(var(--mte-ruido-opacidad) * 1.6);
+    mix-blend-mode: overlay;
+  }
+  [data-tema="oscuro"] .mte-acrilico { box-shadow: inset 0 1px 0 color-mix(in oklch, white 8%, transparent), 0 16px 40px -16px black; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema="claro"]) .mte-acrilico { box-shadow: inset 0 1px 0 color-mix(in oklch, white 8%, transparent), 0 16px 40px -16px black; }
+  }
+  /* Sin soporte o con transparencia reducida: superficie opaca, mismo contraste. */
+  @supports not (backdrop-filter: blur(1px)) { .mte-acrilico { background: var(--mte-superficie); } }
+  @media (prefers-reduced-transparency: reduce) {
+    .mte-acrilico, .mte-boton[data-estilo="secundario"] { background: var(--mte-superficie); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  }
+}
+
+/* ───────── bloques SDUI ───────── */
+@layer mte.bloques {
+  .mte-portada { padding-block: clamp(var(--mte-espacio-12), 10vw, var(--mte-espacio-24)) var(--mte-espacio-12); }
+  .mte-portada h1 { font-size: clamp(2.4rem, 1.4rem + 4.2vw, 4rem); margin: var(--mte-espacio-3) 0 var(--mte-espacio-5); max-width: 18ch; }
+  .mte-portada p { font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem); color: var(--mte-texto-suave); max-width: 36rem; margin: 0 0 var(--mte-espacio-8); }
+  .mte-acciones { display: flex; flex-wrap: wrap; gap: var(--mte-espacio-3); }
+
+  .mte-seccion { padding-block: var(--mte-espacio-12) var(--mte-espacio-4); }
+  .mte-seccion > h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2rem); margin: var(--mte-espacio-2) 0 var(--mte-espacio-4); }
+  .mte-seccion > p { color: var(--mte-texto-suave); max-width: var(--mte-ancho-lectura); }
+
+  .mte-tarjetas { padding-block: var(--mte-espacio-8); }
+  .mte-tarjetas > h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2rem); margin: 0 0 var(--mte-espacio-6); }
+  .mte-tarjetas ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--mte-espacio-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+  .mte-tarjetas li {
+    display: grid; gap: var(--mte-espacio-2); align-content: start;
+    padding: var(--mte-tarjeta-relleno); border-radius: var(--mte-tarjeta-radio);
+    background: var(--mte-superficie); border: 1px solid var(--mte-borde);
+    transition: border-color var(--mte-transicion), transform var(--mte-transicion), box-shadow var(--mte-transicion);
+  }
+  .mte-tarjetas li:has(a:hover) { border-color: color-mix(in oklch, var(--mte-acento) 45%, var(--mte-borde)); transform: translateY(-2px); box-shadow: 0 14px 30px -18px color-mix(in oklch, var(--mte-granate-900) 45%, transparent); }
+  .mte-tarjetas h3 { font-size: 1.15rem; margin: 0; }
+  .mte-tarjetas h3 a { color: inherit; text-decoration: none; }
+  .mte-tarjetas h3 a::after { content: ""; position: absolute; inset: 0; } /* toda la tarjeta es el enlace */
+  .mte-tarjetas li { position: relative; }
+  .mte-tarjetas p { margin: 0; color: var(--mte-texto-suave); font-size: 0.95rem; }
+  .mte-tarjetas img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: calc(var(--mte-tarjeta-radio) - 4px); }
+
+  .mte-llamado {
+    margin-block: var(--mte-espacio-16); padding: var(--mte-espacio-10) clamp(var(--mte-espacio-6), 4vw, var(--mte-espacio-12));
+    border-radius: var(--mte-radio-3);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--mte-espacio-6);
+    color: var(--mte-sobre-acento);
+    background:
+      radial-gradient(40rem 20rem at 100% 0%, color-mix(in oklch, var(--mte-granate-400) 55%, transparent), transparent 70%),
+      var(--mte-acento);
+    position: relative; isolation: isolate; overflow: hidden;
+  }
+  .mte-llamado::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--mte-ruido); opacity: 0.12; mix-blend-mode: overlay; }
+  .mte-llamado p { margin: 0; font-family: var(--mte-fuente-lectura); font-size: clamp(1.3rem, 1rem + 1vw, 1.7rem); max-width: 30ch; }
+  .mte-llamado .mte-boton { background: var(--mte-superficie); color: var(--mte-acento); box-shadow: none; }
+  .mte-llamado .mte-boton:hover { background: var(--mte-fondo); }
+}

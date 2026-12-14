@@ -4,7 +4,7 @@ type Props = Extract<Bloque, { tipo: "tarjetas" }>;
 
 export function Tarjetas({ titulo, items }: Props) {
   return (
-    <section className="mte-tarjetas">
+    <section className="mte-tarjetas mte-contenedor">
       {titulo && <h2>{titulo}</h2>}
       <ul>
         {items.map((t) => (
