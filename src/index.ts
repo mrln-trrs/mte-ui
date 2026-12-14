@@ -21,4 +21,3 @@ export { Proceso } from "./bloques/Proceso";
 export { Tarjetas } from "./bloques/Tarjetas";
 export { Zonas } from "./bloques/Zonas";
 export { Logo, type LogoProps } from "./marca/Logo";
-export { FondoAmbiente } from "./marca/FondoAmbiente";

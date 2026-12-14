@@ -1,4 +1,5 @@
 import type { Bloque } from "../sdui/tipos";
+import { Logo } from "../marca/Logo";
 
 type Props = Extract<Bloque, { tipo: "portada" }>;
 
@@ -27,6 +28,16 @@ export function Portada({ ancla, variante, rotulo, titulo, subtitulo, bajada, ac
           </div>
         )}
       </div>
+      {!imagen && (
+        <div className="mte-mosaico" aria-hidden="true">
+          <span className="mte-b mte-b-granate"><Logo tamano="62%" /></span>
+          <span className="mte-b mte-b-tinta" />
+          <span className="mte-b mte-b-rosa" />
+          <span className="mte-b mte-b-niebla" />
+          <span className="mte-b mte-b-linea" />
+          <span className="mte-b mte-b-vino" />
+        </div>
+      )}
       {imagen && (
         <figure className="mte-portada-media">
           <img

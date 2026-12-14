@@ -18,6 +18,7 @@ export function Tarjetas({ ancla, variante, rotulo, titulo, columnas, items, vac
         <ul>
           {items.map((t, i) => (
             <li key={`${t.titulo}-${i}`}>
+              <span className="mte-indice" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               {t.imagen && <img src={t.imagen} alt={t.titulo} loading="lazy" decoding="async" />}
               {t.etiqueta && <span className="mte-rotulo">{t.etiqueta}</span>}
               <h3>{t.url ? <a href={t.url}>{t.titulo}</a> : t.titulo}</h3>
