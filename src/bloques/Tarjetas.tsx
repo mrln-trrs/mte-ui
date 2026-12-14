@@ -2,19 +2,30 @@ import type { Bloque } from "../sdui/tipos";
 
 type Props = Extract<Bloque, { tipo: "tarjetas" }>;
 
-export function Tarjetas({ titulo, items }: Props) {
+export function Tarjetas({ ancla, variante, rotulo, titulo, columnas, items, vacio }: Props) {
   return (
-    <section className="mte-tarjetas mte-contenedor">
+    <section
+      id={ancla}
+      className="mte-tarjetas mte-contenedor"
+      data-variante={variante}
+      data-columnas={columnas ? String(columnas) : undefined}
+    >
+      {rotulo && <span className="mte-rotulo">{rotulo}</span>}
       {titulo && <h2>{titulo}</h2>}
-      <ul>
-        {items.map((t) => (
-          <li key={t.titulo}>
-            {t.imagen && <img src={t.imagen} alt="" loading="lazy" decoding="async" />}
-            <h3>{t.url ? <a href={t.url}>{t.titulo}</a> : t.titulo}</h3>
-            {t.texto && <p>{t.texto}</p>}
-          </li>
-        ))}
-      </ul>
+      {items.length === 0 ? (
+        <p className="mte-vacio">{vacio ?? "Aún no hay elementos publicados en esta sección."}</p>
+      ) : (
+        <ul>
+          {items.map((t, i) => (
+            <li key={`${t.titulo}-${i}`}>
+              {t.imagen && <img src={t.imagen} alt={t.titulo} loading="lazy" decoding="async" />}
+              {t.etiqueta && <span className="mte-rotulo">{t.etiqueta}</span>}
+              <h3>{t.url ? <a href={t.url}>{t.titulo}</a> : t.titulo}</h3>
+              {t.texto && <p>{t.texto}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
