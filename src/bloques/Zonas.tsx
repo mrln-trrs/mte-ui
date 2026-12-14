@@ -18,7 +18,7 @@ export function Zonas({ ancla, variante, rotulo, titulo, descripcion, grupos }: 
             </div>
             <ul className="mte-zonas-lista">
               {grupo.zonas.map((z) => (
-                <li key={z.slug} className="mte-zona-tarjeta mte-acrilico">
+                <li key={z.slug} className="mte-zona-tarjeta">
                   {z.etiqueta && <span className="mte-rotulo">{z.etiqueta}</span>}
                   <h4>
                     <a href={z.url ?? `/${z.slug}`}>{z.nombre}</a>

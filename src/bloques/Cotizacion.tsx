@@ -19,7 +19,7 @@ export function Cotizacion({ ancla, rotulo, titulo, texto, accionUrl, servicios 
         {titulo && <h2>{titulo}</h2>}
         {texto && <p>{texto}</p>}
       </div>
-      <form className="mte-formulario mte-acrilico" method="post" action={accionUrl ?? "/cotizar"}>
+      <form className="mte-formulario" method="post" action={accionUrl ?? "/cotizar"}>
         <div className="mte-campo-trampa" aria-hidden="true">
           <label>
             Sitio web
