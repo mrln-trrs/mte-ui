@@ -80,6 +80,21 @@ export type Bloque =
       bloques?: Bloque[];
     }
   | {
+      tipo: "imagen";
+      id?: string;
+      ancla?: string;
+      /** UUID del archivo en la biblioteca de medios. */
+      medio: string;
+      alt?: string;
+      leyenda?: string;
+      /** Al editar, el ancho visual; en la API pública, los píxeles del original (el visual pasa a `disposicion`). */
+      ancho?: "lectura" | "hub" | "completo" | number;
+      disposicion?: "lectura" | "hub" | "completo";
+      src?: string;
+      srcset?: string;
+      alto?: number;
+    }
+  | {
       tipo: "texto";
       id?: string;
       ancla?: string;

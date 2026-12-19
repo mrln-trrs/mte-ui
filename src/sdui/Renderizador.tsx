@@ -1,6 +1,7 @@
 import type { Bloque } from "./tipos";
 import { Cifras } from "../bloques/Cifras";
 import { Cotizacion } from "../bloques/Cotizacion";
+import { Imagen } from "../bloques/Imagen";
 import { Portada } from "../bloques/Portada";
 import { Preguntas } from "../bloques/Preguntas";
 import { Proceso } from "../bloques/Proceso";
@@ -33,6 +34,8 @@ function BloqueItem({ bloque }: { bloque: Bloque }) {
       return <Zonas {...bloque} />;
     case "cotizacion":
       return <Cotizacion {...bloque} />;
+    case "imagen":
+      return <Imagen {...bloque} />;
     case "texto": {
       const parrafos = bloque.parrafos ?? (bloque.texto ? bloque.texto.split(/\n{2,}/) : []);
       return (

@@ -15,6 +15,7 @@ export type {
 export { Renderizador } from "./sdui/Renderizador";
 export { Cifras } from "./bloques/Cifras";
 export { Cotizacion } from "./bloques/Cotizacion";
+export { Imagen } from "./bloques/Imagen";
 export { Portada } from "./bloques/Portada";
 export { Preguntas } from "./bloques/Preguntas";
 export { Proceso } from "./bloques/Proceso";

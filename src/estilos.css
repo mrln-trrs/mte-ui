@@ -121,6 +121,13 @@
   }
   .mte-portada-cuerpo { display: flex; flex-direction: column; justify-content: center; }
   .mte-portada h1 { font-size: clamp(2.8rem, 1.2rem + 5.4vw, 5.6rem); margin: var(--mte-espacio-5) 0 var(--mte-espacio-6); max-width: 16ch; }
+  .mte-imagen { margin-block: var(--mte-espacio-8); }
+  .mte-imagen[data-ancho="completo"] { margin-inline: 0; }
+  .mte-imagen[data-ancho="lectura"] { max-width: 44rem; }
+  .mte-imagen img { display: block; width: 100%; height: auto; background: var(--mte-b-niebla); }
+  .mte-imagen figcaption { margin-top: var(--mte-espacio-3); font-size: 0.88rem; color: var(--mte-texto-suave); }
+  .mte-imagen[data-ancho="completo"] figcaption { padding-inline: var(--mte-espacio-6); }
+
   .mte-portada p { font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem); color: var(--mte-texto-suave); max-width: 34rem; margin: 0 0 var(--mte-espacio-8); }
   .mte-mosaico {
     display: grid; gap: var(--mte-b-hueco); align-self: center; aspect-ratio: 1;
