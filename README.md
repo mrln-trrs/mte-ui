@@ -1,12 +1,14 @@
 # mte-ui
 
+> **Papel:** única identidad visual de bymte. Un color, una fuente o un bloque compartido se cambia aquí, no en cada app.
+
 Diseño y componentes compartidos de **bymte.com**: tokens CSS, bloques React y el renderizador SDUI
 (el backend `mte-api` manda la página como JSON de bloques y el frontend solo la dibuja).
 
 Lo usan `mte-landing` (Astro) y `mte-admin` (React 19 + Vite), instalado desde GitHub con versión fija:
 
 ```json
-"@mte/ui": "github:mrln-trrs/mte-ui#v0.2.1"
+"@mte/ui": "github:mrln-trrs/mte-ui#v0.7.0"
 ```
 
 ```tsx
